@@ -565,6 +565,7 @@
 }
 
 .gallery__open {
+  position: relative;
   display: block;
   width: 100%;
   text-align: left;

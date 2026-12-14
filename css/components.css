@@ -983,7 +983,6 @@ body.menu-open .menu-toggle__bars span:last-child {
 
 @media (hover: none) {
   .gallery__zoom {
-    opacity: 1;
-    transform: none;
+    display: none;
   }
 }
