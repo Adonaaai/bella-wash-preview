@@ -1,0 +1,207 @@
+/* ==========================================================================
+   Bella Wash — Motion
+   ========================================================================== */
+
+@keyframes heroLineUp {
+  from {
+    transform: translate3d(0, 108%, 0);
+  }
+  to {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes heroFadeUp {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 20px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes heroFrameIn {
+  from {
+    clip-path: inset(0 0 0 100%);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+@keyframes heroImageIn {
+  from {
+    transform: scale(1.09);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+@keyframes heroCornerIn {
+  from {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes lightboxIn {
+  from {
+    opacity: 0;
+    transform: scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* Hero entrance ----------------------------------------------------------- */
+
+.hero__eyebrow {
+  animation: heroFadeUp 700ms var(--ease-out) both 120ms;
+}
+
+.hero__line > span {
+  animation: heroLineUp 950ms var(--ease-snap) both;
+}
+
+.hero__line:nth-child(1) > span { animation-delay: 160ms; }
+.hero__line:nth-child(2) > span { animation-delay: 230ms; }
+.hero__line:nth-child(3) > span { animation-delay: 300ms; }
+.hero__line:nth-child(4) > span { animation-delay: 370ms; }
+
+.hero__lead {
+  animation: heroFadeUp 800ms var(--ease-out) both 520ms;
+}
+
+.hero__actions {
+  animation: heroFadeUp 800ms var(--ease-out) both 640ms;
+}
+
+.hero__meta {
+  animation: heroFadeUp 800ms var(--ease-out) both 740ms;
+}
+
+.hero__media-frame {
+  animation: heroFrameIn 1100ms var(--ease-snap) both 220ms;
+}
+
+.hero__media-frame img {
+  animation: heroImageIn 1500ms var(--ease-out) both 220ms;
+}
+
+.hero__level {
+  animation: heroFadeUp 600ms var(--ease-out) both 900ms;
+}
+
+.hero__caption {
+  animation: heroFadeUp 700ms var(--ease-out) both 1000ms;
+}
+
+.hero__corner {
+  animation: heroCornerIn 500ms var(--ease-out) both 1150ms;
+}
+
+/* Scroll reveals ---------------------------------------------------------- */
+
+.js [data-reveal] {
+  opacity: 0;
+  transform: translate3d(0, 26px, 0);
+  transition:
+    opacity var(--t-reveal) var(--ease-out),
+    transform var(--t-reveal) var(--ease-out);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+.js [data-reveal].is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+.js [data-reveal="mask"] {
+  opacity: 1;
+  transform: none;
+  clip-path: inset(0 0 100% 0);
+  transition: clip-path 1000ms var(--ease-snap);
+}
+
+.js [data-reveal="mask"].is-visible {
+  clip-path: inset(0 0 0 0);
+}
+
+.js [data-reveal="stagger"] > * {
+  opacity: 0;
+  transform: translate3d(0, 22px, 0);
+  transition:
+    opacity 650ms var(--ease-out),
+    transform 650ms var(--ease-out);
+  transition-delay: calc(var(--i, 0) * 75ms);
+}
+
+.js [data-reveal="stagger"].is-visible > * {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+.js .gallery__item[data-reveal] {
+  transition-duration: 850ms;
+}
+
+/* Lightbox ---------------------------------------------------------------- */
+
+.lightbox[open] {
+  animation: lightboxIn 320ms var(--ease-out) both;
+}
+
+.lightbox[open]::backdrop {
+  animation: heroFadeUp 280ms var(--ease-out) both;
+}
+
+/* Reduced motion ---------------------------------------------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .hero__eyebrow,
+  .hero__lead,
+  .hero__actions,
+  .hero__meta,
+  .hero__level,
+  .hero__caption,
+  .hero__corner,
+  .hero__line > span,
+  .hero__media-frame,
+  .hero__media-frame img {
+    opacity: 1;
+    transform: none;
+    clip-path: none;
+  }
+
+  .js [data-reveal],
+  .js [data-reveal="mask"],
+  .js [data-reveal="stagger"] > * {
+    opacity: 1;
+    transform: none;
+    clip-path: none;
+  }
+
+  .experience__parallax img {
+    transform: none !important;
+  }
+}

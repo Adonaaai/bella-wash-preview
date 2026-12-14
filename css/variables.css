@@ -1,0 +1,66 @@
+/* ==========================================================================
+   Bella Wash — Design tokens
+   ========================================================================== */
+
+:root {
+  /* Brand */
+  --c-yellow: #f4d516;
+  --c-yellow-bright: #ffe45e;
+  --c-silver: #b3b3b5;
+  --c-graphite: #444444;
+  --c-ink: #101010;
+
+  /* Surfaces */
+  --c-black: #0a0a0a;
+  --c-dark-2: #141414;
+  --c-dark-3: #1a1a1a;
+  --c-paper: #e9e7e1;
+  --c-paper-raised: #f3f1eb;
+  --c-white: #f7f6f2;
+
+  /* Text */
+  --c-text: #e9e8e3;
+  --c-text-dim: #a9a8a4;
+  --c-text-dark: #161614;
+  --c-text-dark-dim: #57554f;
+
+  /* Lines */
+  --line: rgba(179, 179, 181, 0.2);
+  --line-strong: rgba(179, 179, 181, 0.36);
+  --line-dark: rgba(16, 16, 16, 0.16);
+  --line-dark-strong: rgba(16, 16, 16, 0.3);
+
+  /* Type */
+  --font-display: "Barlow Condensed", "Arial Narrow", Arial, sans-serif;
+  --font-body: "Manrope", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  --fs-hero: clamp(2.05rem, 10.2vw, 4rem);
+  --fs-h2: clamp(2.5rem, 5.4vw, 4.7rem);
+  --fs-h3: clamp(1.35rem, 2vw, 1.7rem);
+  --fs-lead: clamp(1rem, 1.2vw, 1.15rem);
+  --fs-body: clamp(0.95rem, 1.05vw, 1.0625rem);
+  --fs-small: 0.8125rem;
+  --fs-micro: 0.6875rem;
+
+  /* Layout */
+  --container-max: 1460px;
+  --gutter: clamp(20px, 4.2vw, 64px);
+  --header-h: 88px;
+  --section-y: clamp(76px, 9.5vw, 148px);
+  --grid-gap: clamp(16px, 2vw, 32px);
+
+  /* Shape & motion */
+  --radius: 2px;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-snap: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --t-fast: 180ms;
+  --t-hover: 300ms;
+  --t-reveal: 700ms;
+
+  /* Layers */
+  --z-grain: 60;
+  --z-menu: 90;
+  --z-header: 100;
+  --z-lightbox: 200;
+}
